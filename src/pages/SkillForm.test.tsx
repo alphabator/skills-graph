@@ -8,7 +8,9 @@ const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 async function renderNewSkillForm() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
   return render(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={['/skills/new']}>
@@ -68,7 +70,9 @@ test('Save is disabled while the initial score is outside 0–100', async () => 
 });
 
 test('shows the server error and stays on the form when saving fails', async () => {
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => json(400, { error: 'Name is required' }));
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+    json(400, { error: 'Name is required' }),
+  );
   const screen = await renderNewSkillForm();
 
   await screen.getByLabelText('Name', { exact: true }).fill('Rust');

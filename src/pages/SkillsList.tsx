@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
-import { useSkills } from "../api";
-import { LevelBar, PriorityToggle, QueryState } from "../components";
+import { Link } from 'react-router-dom';
+import { useSkills } from '../api';
+import { LevelBar, PriorityToggle, QueryState } from '../components';
 
 export function SkillsList() {
   const { data, isLoading, error } = useSkills();
@@ -13,9 +13,7 @@ export function SkillsList() {
         </Link>
       </div>
       <QueryState isLoading={isLoading} error={error} />
-      {data?.length === 0 && (
-        <p className="muted">No skills yet. Add the first one.</p>
-      )}
+      {data?.length === 0 && <p className="muted">No skills yet. Add the first one.</p>}
       <ul className="cards">
         {data?.map((s) => (
           <li key={s.id}>
@@ -28,8 +26,7 @@ export function SkillsList() {
               </div>
               <LevelBar score={s.score} info={s.levelInfo} />
               <small className="muted">
-                {s.activityCount}{" "}
-                {s.activityCount === 1 ? "activity" : "activities"}
+                {s.activityCount} {s.activityCount === 1 ? 'activity' : 'activities'}
               </small>
             </div>
           </li>

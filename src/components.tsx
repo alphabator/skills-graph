@@ -30,7 +30,13 @@ export function LevelBar({ score, info }: { score: number; info: LevelInfo }) {
         <span className={`badge level-${info.level}`}>{LEVEL_LABELS[info.level]}</span>
         <span className="score">{score}</span>
       </div>
-      <div className="bar" role="progressbar" aria-valuenow={Math.round(info.progress * 100)} aria-valuemin={0} aria-valuemax={100}>
+      <div
+        className="bar"
+        role="progressbar"
+        aria-valuenow={Math.round(info.progress * 100)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
         <div className={`fill level-${info.level}`} style={{ width: `${info.progress * 100}%` }} />
       </div>
       <small className="muted">

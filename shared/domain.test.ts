@@ -89,11 +89,21 @@ describe('datesAfterStatusChange', () => {
 describe('validateDates', () => {
   it('enforces dates per status', () => {
     expect(validateDates('planned', { startedDate: null, finishedDate: null })).toBeNull();
-    expect(validateDates('planned', { startedDate: '2025-01-01', finishedDate: null })).not.toBeNull();
+    expect(
+      validateDates('planned', { startedDate: '2025-01-01', finishedDate: null }),
+    ).not.toBeNull();
     expect(validateDates('in_progress', { startedDate: null, finishedDate: null })).not.toBeNull();
-    expect(validateDates('deferred', { startedDate: '2025-01-01', finishedDate: '2025-02-01' })).not.toBeNull();
-    expect(validateDates('completed', { startedDate: '2025-01-01', finishedDate: null })).not.toBeNull();
-    expect(validateDates('completed', { startedDate: '2025-02-01', finishedDate: '2025-01-01' })).not.toBeNull();
-    expect(validateDates('abandoned', { startedDate: '2025-01-01', finishedDate: '2025-02-01' })).toBeNull();
+    expect(
+      validateDates('deferred', { startedDate: '2025-01-01', finishedDate: '2025-02-01' }),
+    ).not.toBeNull();
+    expect(
+      validateDates('completed', { startedDate: '2025-01-01', finishedDate: null }),
+    ).not.toBeNull();
+    expect(
+      validateDates('completed', { startedDate: '2025-02-01', finishedDate: '2025-01-01' }),
+    ).not.toBeNull();
+    expect(
+      validateDates('abandoned', { startedDate: '2025-01-01', finishedDate: '2025-02-01' }),
+    ).toBeNull();
   });
 });

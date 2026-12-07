@@ -1,6 +1,6 @@
-import { setupWorker } from "msw/browser";
-import { test as base } from "vitest";
-import { createSkillApi } from "./skill-api";
+import { setupWorker } from 'msw/browser';
+import { test as base } from 'vitest';
+import { createSkillApi } from './skill-api';
 
 // One worker for the whole test file. Vitest browser mode runs in a real
 // browser, so this is MSW's browser integration (a Service Worker).
@@ -8,8 +8,7 @@ const worker = setupWorker();
 
 // MSW throws if start() is called twice, so every test shares one start.
 let started: Promise<unknown> | undefined;
-const startWorker = () =>
-  (started ??= worker.start({ onUnhandledFrame: "error", quiet: true }));
+const startWorker = () => (started ??= worker.start({ onUnhandledFrame: 'error', quiet: true }));
 
 /**
  * `test` with MSW switched on for every test:

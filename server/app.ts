@@ -123,7 +123,11 @@ export function createApp(db: Db) {
       ? db.select().from(skills).where(inArray(skills.id, ids)).all()
       : db.select().from(skills).all();
     const links = db
-      .select({ skillId: activitySkills.skillId, weight: activitySkills.weight, status: activities.status })
+      .select({
+        skillId: activitySkills.skillId,
+        weight: activitySkills.weight,
+        status: activities.status,
+      })
       .from(activitySkills)
       .innerJoin(activities, eq(activities.id, activitySkills.activityId))
       .all();
@@ -251,7 +255,11 @@ export function createApp(db: Db) {
 
     const skillIds = input.skills.map((s) => s.skillId);
     if (skillIds.length) {
-      const found = db.select({ id: skills.id }).from(skills).where(inArray(skills.id, skillIds)).all();
+      const found = db
+        .select({ id: skills.id })
+        .from(skills)
+        .where(inArray(skills.id, skillIds))
+        .all();
       if (found.length !== skillIds.length) throw new HttpError(400, 'Unknown skill in links');
     }
 
@@ -277,7 +285,9 @@ export function createApp(db: Db) {
       }
       if (input.skills.length) {
         tx.insert(activitySkills)
-          .values(input.skills.map((s) => ({ activityId: id, skillId: s.skillId, weight: s.weight })))
+          .values(
+            input.skills.map((s) => ({ activityId: id, skillId: s.skillId, weight: s.weight })),
+          )
           .run();
       }
       return id;

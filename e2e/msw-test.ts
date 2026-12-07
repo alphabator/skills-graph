@@ -1,7 +1,7 @@
-import { defineNetworkFixture, type NetworkFixture } from "@msw/playwright";
-import type { AnyHandler } from "msw";
-import { test as base } from "playwright/test";
-import { createSkillApi } from "../src/test/skill-api";
+import { defineNetworkFixture, type NetworkFixture } from '@msw/playwright';
+import type { AnyHandler } from 'msw';
+import { test as base } from 'playwright/test';
+import { createSkillApi } from '../src/test/skill-api';
 
 interface Fixtures {
   skillApi: ReturnType<typeof createSkillApi>;
@@ -33,4 +33,4 @@ export const test = base.extend<Fixtures>({
   ],
 });
 
-export { expect } from "playwright/test";
+export { expect } from 'playwright/test';

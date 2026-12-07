@@ -6,7 +6,7 @@ A personal, single-user app for tracking Skills and the Activities that build th
 
 - **Words:** [GLOSSARY.md](./GLOSSARY.md) holds the agreed domain language, and [docs/adr/](./docs/adr) records why things are the way they are. Use the glossary's terms. When a change alters a concept, update the glossary. When it overturns a decision, add a new ADR instead of working around the old one.
 - **Domain rules:** these live in `shared/domain.ts` so that the server and the UI agree. Keep shared rules there rather than copying them into either side.
-- **Checking a change:** run `npm run typecheck && npm test`.
+- **Checking a change:** run `npm run check && npm run typecheck && npm test`. `npm run format` fixes formatting.
 
 ## Data safety
 
@@ -20,7 +20,7 @@ Run through whichever parts apply before calling a change done.
 
 **Every change**
 
-- [ ] Run `npm run typecheck && npm test` and make sure both pass.
+- [ ] Run `npm run check && npm run typecheck && npm test` and make sure all pass (`npm run format` fixes formatting).
 - [ ] If the change touched a domain concept or decision, update `GLOSSARY.md` or add an ADR.
 
 **API change**

@@ -1,6 +1,6 @@
-import { http, HttpResponse } from "msw/http";
-import { levelFor, type SkillDetail } from "../../shared/domain";
-import type { SkillInput } from "../api";
+import { http, HttpResponse } from 'msw/http';
+import { levelFor, type SkillDetail } from '../../shared/domain';
+import type { SkillInput } from '../api';
 
 /**
  * In-memory stand-in for the Skills API, as MSW handlers.
@@ -15,20 +15,18 @@ export function createSkillApi() {
   let nextId = 1;
 
   const handlers = [
-    http.get("/api/skills", () =>
-      HttpResponse.json(
-        skills.map(({ activities: _activities, ...summary }) => summary),
-      ),
+    http.get('/api/skills', () =>
+      HttpResponse.json(skills.map(({ activities: _activities, ...summary }) => summary)),
     ),
 
-    http.get("/api/skills/:id", ({ params }) => {
+    http.get('/api/skills/:id', ({ params }) => {
       const skill = skills.find((s) => s.id === Number(params.id));
       return skill
         ? HttpResponse.json(skill)
-        : HttpResponse.json({ error: "Skill not found" }, { status: 404 });
+        : HttpResponse.json({ error: 'Skill not found' }, { status: 404 });
     }),
 
-    http.post("/api/skills", async ({ request }) => {
+    http.post('/api/skills', async ({ request }) => {
       const input = (await request.json()) as SkillInput;
       const skill: SkillDetail = {
         id: nextId++,

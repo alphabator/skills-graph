@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   ActivityRecord,
   ActivityStatus,
@@ -6,17 +6,12 @@ import type {
   SkillDetail,
   SkillSummary,
   Weight,
-} from "../shared/domain";
+} from '../shared/domain';
 
-async function request<T>(
-  method: string,
-  path: string,
-  body?: unknown,
-): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const res = await fetch(`/api${path}`, {
     method,
-    headers:
-      body === undefined ? undefined : { "content-type": "application/json" },
+    headers: body === undefined ? undefined : { 'content-type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (res.status === 204) return undefined as T;
@@ -51,14 +46,14 @@ export interface ActivityFilters {
 
 export const useSkills = () =>
   useQuery({
-    queryKey: ["skills"],
-    queryFn: () => request<SkillSummary[]>("GET", "/skills"),
+    queryKey: ['skills'],
+    queryFn: () => request<SkillSummary[]>('GET', '/skills'),
   });
 
 export const useSkill = (id: number | null) =>
   useQuery({
-    queryKey: ["skill", id],
-    queryFn: () => request<SkillDetail>("GET", `/skills/${id}`),
+    queryKey: ['skill', id],
+    queryFn: () => request<SkillDetail>('GET', `/skills/${id}`),
     enabled: id !== null,
   });
 
@@ -67,16 +62,15 @@ export const useActivities = (filters: ActivityFilters) => {
     Object.entries(filters).filter((e): e is [string, string] => Boolean(e[1])),
   ).toString();
   return useQuery({
-    queryKey: ["activities", qs],
-    queryFn: () =>
-      request<ActivityRecord[]>("GET", `/activities${qs ? `?${qs}` : ""}`),
+    queryKey: ['activities', qs],
+    queryFn: () => request<ActivityRecord[]>('GET', `/activities${qs ? `?${qs}` : ''}`),
   });
 };
 
 export const useActivity = (id: number | null) =>
   useQuery({
-    queryKey: ["activity", id],
-    queryFn: () => request<ActivityRecord>("GET", `/activities/${id}`),
+    queryKey: ['activity', id],
+    queryFn: () => request<ActivityRecord>('GET', `/activities/${id}`),
     enabled: id !== null,
   });
 
@@ -92,15 +86,15 @@ function useWrite<TArgs, TResult>(fn: (args: TArgs) => Promise<TResult>) {
 export const useSaveSkill = () =>
   useWrite(({ id, input }: { id?: number; input: SkillInput }) =>
     id
-      ? request<SkillDetail>("PUT", `/skills/${id}`, input)
-      : request<SkillDetail>("POST", "/skills", input),
+      ? request<SkillDetail>('PUT', `/skills/${id}`, input)
+      : request<SkillDetail>('POST', '/skills', input),
   );
 
 export const useSaveActivity = () =>
   useWrite(({ id, input }: { id?: number; input: ActivityInput }) =>
     id
-      ? request<ActivityRecord>("PUT", `/activities/${id}`, input)
-      : request<ActivityRecord>("POST", "/activities", input),
+      ? request<ActivityRecord>('PUT', `/activities/${id}`, input)
+      : request<ActivityRecord>('POST', '/activities', input),
   );
 
 export const useSetPriority = () =>
@@ -110,13 +104,13 @@ export const useSetPriority = () =>
       id,
       topPriority,
     }: {
-      kind: "skills" | "activities";
+      kind: 'skills' | 'activities';
       id: number;
       topPriority: boolean;
-    }) => request("PATCH", `/${kind}/${id}`, { topPriority }),
+    }) => request('PATCH', `/${kind}/${id}`, { topPriority }),
   );
 
 export const useDelete = () =>
-  useWrite(({ kind, id }: { kind: "skills" | "activities"; id: number }) =>
-    request<void>("DELETE", `/${kind}/${id}`),
+  useWrite(({ kind, id }: { kind: 'skills' | 'activities'; id: number }) =>
+    request<void>('DELETE', `/${kind}/${id}`),
   );

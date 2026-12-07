@@ -63,7 +63,9 @@ export function ActivityForm() {
   // in the form restores the saved dates rather than resetting them to today.
   const onStatusChange = (next: ActivityStatus) => {
     const from = saved?.status ?? 'planned';
-    const base = saved ? { startedDate: saved.startedDate, finishedDate: saved.finishedDate } : NO_DATES;
+    const base = saved
+      ? { startedDate: saved.startedDate, finishedDate: saved.finishedDate }
+      : NO_DATES;
     setStatus(next);
     setDates(datesAfterStatusChange(from, next, base, todayISO()));
   };
@@ -75,13 +77,19 @@ export function ActivityForm() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     save.mutate(
-      { id: id ?? undefined, input: { name, type, status, description, outcomes, link, ...dates, skills: links } },
+      {
+        id: id ?? undefined,
+        input: { name, type, status, description, outcomes, link, ...dates, skills: links },
+      },
       { onSuccess: (a) => navigate(id ? '/activities' : `/activities/${a.id}`, { replace: !id }) },
     );
   };
 
   const onDelete = () => {
-    if (id && window.confirm(`Delete "${saved?.name}"? Linked skills lose any points it gave them.`)) {
+    if (
+      id &&
+      window.confirm(`Delete "${saved?.name}"? Linked skills lose any points it gave them.`)
+    ) {
       del.mutate({ kind: 'activities', id }, { onSuccess: () => navigate('/activities') });
     }
   };
@@ -118,7 +126,10 @@ export function ActivityForm() {
           </label>
           <label>
             Status
-            <select value={status} onChange={(e) => onStatusChange(e.target.value as ActivityStatus)}>
+            <select
+              value={status}
+              onChange={(e) => onStatusChange(e.target.value as ActivityStatus)}
+            >
               {ACTIVITY_STATUSES.map((s) => (
                 <option key={s} value={s}>
                   {STATUS_LABELS[s]}
@@ -166,7 +177,12 @@ export function ActivityForm() {
         </label>
         <label>
           Link
-          <input type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" />
+          <input
+            type="url"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            placeholder="https://"
+          />
           {saved?.link && (
             <a href={saved.link} target="_blank" rel="noopener noreferrer">
               Open link ↗
@@ -182,7 +198,11 @@ export function ActivityForm() {
               <select
                 aria-label="Skill"
                 value={l.skillId}
-                onChange={(e) => setLinks(links.map((x, j) => (j === i ? { ...x, skillId: Number(e.target.value) } : x)))}
+                onChange={(e) =>
+                  setLinks(
+                    links.map((x, j) => (j === i ? { ...x, skillId: Number(e.target.value) } : x)),
+                  )
+                }
               >
                 {allSkills
                   .filter((s) => s.id === l.skillId || !links.some((x) => x.skillId === s.id))
@@ -195,7 +215,11 @@ export function ActivityForm() {
               <select
                 aria-label="Weight"
                 value={l.weight}
-                onChange={(e) => setLinks(links.map((x, j) => (j === i ? { ...x, weight: e.target.value as Weight } : x)))}
+                onChange={(e) =>
+                  setLinks(
+                    links.map((x, j) => (j === i ? { ...x, weight: e.target.value as Weight } : x)),
+                  )
+                }
               >
                 {WEIGHTS.map((w) => (
                   <option key={w} value={w}>
@@ -209,7 +233,10 @@ export function ActivityForm() {
             </div>
           ))}
           {unlinked.length > 0 ? (
-            <button type="button" onClick={() => setLinks([...links, { skillId: unlinked[0].id, weight: 'medium' }])}>
+            <button
+              type="button"
+              onClick={() => setLinks([...links, { skillId: unlinked[0].id, weight: 'medium' }])}
+            >
               + Link a skill
             </button>
           ) : (
@@ -219,7 +246,9 @@ export function ActivityForm() {
               </p>
             )
           )}
-          <small className="muted">Weights add to a skill's Score only when the activity is Completed.</small>
+          <small className="muted">
+            Weights add to a skill's Score only when the activity is Completed.
+          </small>
         </fieldset>
 
         {save.error && <p className="error">{save.error.message}</p>}

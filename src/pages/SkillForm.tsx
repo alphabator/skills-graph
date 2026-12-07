@@ -1,13 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import {
-  INITIAL_SCORE_MAX,
-  INITIAL_SCORE_MIN,
-  levelFor,
-  LEVEL_LABELS,
-} from "../../shared/domain";
-import { useSaveSkill, useSkill } from "../api";
-import { QueryState } from "../components";
+import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { INITIAL_SCORE_MAX, INITIAL_SCORE_MIN, levelFor, LEVEL_LABELS } from '../../shared/domain';
+import { useSaveSkill, useSkill } from '../api';
+import { QueryState } from '../components';
 
 export function SkillForm() {
   const params = useParams();
@@ -16,9 +11,9 @@ export function SkillForm() {
   const existing = useSkill(id ?? null);
   const save = useSaveSkill();
 
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [initialScore, setInitialScore] = useState("0");
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [initialScore, setInitialScore] = useState('0');
 
   useEffect(() => {
     if (id && existing.data) {
@@ -33,7 +28,7 @@ export function SkillForm() {
 
   const scoreNum = Number(initialScore);
   const scoreValid =
-    initialScore !== "" &&
+    initialScore !== '' &&
     Number.isInteger(scoreNum) &&
     scoreNum >= INITIAL_SCORE_MIN &&
     scoreNum <= INITIAL_SCORE_MAX;
@@ -48,15 +43,11 @@ export function SkillForm() {
 
   return (
     <section>
-      <h1>{id ? "Edit skill" : "New skill"}</h1>
+      <h1>{id ? 'Edit skill' : 'New skill'}</h1>
       <form onSubmit={onSubmit} className="form">
         <label>
           Name
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
+          <input value={name} onChange={(e) => setName(e.target.value)} required />
         </label>
         <label>
           Description
@@ -79,18 +70,12 @@ export function SkillForm() {
             required
           />
           {scoreValid && (
-            <small className="muted">
-              Starts at {LEVEL_LABELS[levelFor(scoreNum).level]}
-            </small>
+            <small className="muted">Starts at {LEVEL_LABELS[levelFor(scoreNum).level]}</small>
           )}
         </label>
         {save.error && <p className="error">{save.error.message}</p>}
         <div className="actions">
-          <button
-            type="submit"
-            className="primary"
-            disabled={save.isPending || !scoreValid}
-          >
+          <button type="submit" className="primary" disabled={save.isPending || !scoreValid}>
             Save
           </button>
           <button type="button" onClick={() => navigate(-1)}>

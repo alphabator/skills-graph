@@ -29,7 +29,11 @@ export function ActivitiesList() {
       </div>
 
       <div className="filters">
-        <select value={filters.status} onChange={(e) => setFilter('status', e.target.value)} aria-label="Status">
+        <select
+          value={filters.status}
+          onChange={(e) => setFilter('status', e.target.value)}
+          aria-label="Status"
+        >
           <option value="">All statuses</option>
           {ACTIVITY_STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -37,7 +41,11 @@ export function ActivitiesList() {
             </option>
           ))}
         </select>
-        <select value={filters.type} onChange={(e) => setFilter('type', e.target.value)} aria-label="Type">
+        <select
+          value={filters.type}
+          onChange={(e) => setFilter('type', e.target.value)}
+          aria-label="Type"
+        >
           <option value="">All types</option>
           {ACTIVITY_TYPES.map((t) => (
             <option key={t} value={t}>

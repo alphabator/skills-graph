@@ -15,8 +15,11 @@ export function SkillDetailPage() {
     const linked = skill.activities.length;
     const msg =
       `Delete "${skill.name}"?` +
-      (linked ? ` Its links to ${linked} ${linked === 1 ? 'activity' : 'activities'} will be removed; the activities stay.` : '');
-    if (window.confirm(msg)) del.mutate({ kind: 'skills', id }, { onSuccess: () => navigate('/skills') });
+      (linked
+        ? ` Its links to ${linked} ${linked === 1 ? 'activity' : 'activities'} will be removed; the activities stay.`
+        : '');
+    if (window.confirm(msg))
+      del.mutate({ kind: 'skills', id }, { onSuccess: () => navigate('/skills') });
   };
 
   return (
@@ -38,7 +41,8 @@ export function SkillDetailPage() {
       <div className="panel">
         <LevelBar score={skill.score} info={skill.levelInfo} />
         <small className="muted">
-          Initial Score {skill.initialScore} + {skill.score - skill.initialScore} from completed activities
+          Initial Score {skill.initialScore} + {skill.score - skill.initialScore} from completed
+          activities
         </small>
       </div>
 
