@@ -1,6 +1,6 @@
-import { playwright } from '@vitest/browser-playwright';
-import { defineConfig, mergeConfig } from 'vitest/config';
-import viteConfig from './vite.config.ts';
+import { playwright } from "@vitest/browser-playwright";
+import { defineConfig, mergeConfig } from "vitest/config";
+import viteConfig from "./vite.config.ts";
 
 export default mergeConfig(
   viteConfig,
@@ -10,21 +10,21 @@ export default mergeConfig(
         {
           extends: true,
           test: {
-            name: 'node',
-            environment: 'node',
-            include: ['server/**/*.test.ts', 'shared/**/*.test.ts'],
+            name: "node",
+            environment: "node",
+            include: ["server/**/*.test.ts", "shared/**/*.test.ts"],
           },
         },
         {
           extends: true,
           test: {
-            name: 'browser',
-            include: ['src/**/*.test.{ts,tsx}'],
+            name: "browser",
+            include: ["src/**/*.test.{ts,tsx}"],
             browser: {
               enabled: true,
-              headless: true,
+              headless: false,
               provider: playwright(),
-              instances: [{ browser: 'chromium' }],
+              instances: [{ browser: "chromium" }],
             },
           },
         },
